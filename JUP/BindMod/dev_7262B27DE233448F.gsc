@@ -10,7 +10,7 @@
 // I would be very happy if you would follow, subscribe to, bookmark, like, and comment on my various social media accounts.
 // 
 // Creator       : HiNAtyu
-// Update date   : 2026/07/27
+// Update date   : 2026/09/222
 // YouTube       : https://www.youtube.com/@HiNAtyuRoom
 // Twitter       : @hinatyu ( https://x.com/hinatyu )
 // TikTok        : hinatyustudio ( https://www.tiktok.com/@hinatyustudio )
@@ -325,6 +325,11 @@ function getweaponrootid( weaponid ) { return weapon::getweaponrootname( weaponi
 //++++++++++++++++++++++++++++++
 function buildblueprintweapon( weaponid , camo , reticle , bpnum , secondary , sticker , night ) { return weapon::buildweapon_blueprint( weaponid , camo , reticle , bpnum , secondary , sticker , night ); }
 //++++++++++++++++++++++++++++++
+// en : Create blueprint weapon from specified information
+// ja : 指定された情報から設計図武器を作成する
+//++++++++++++++++++++++++++++++
+function builddefweapon( weaponid , attachmentsdata , camo , reticle , variantid , attachmentsid , cosmeticattachment , sticker , night , attachmenttuning ) { return weapon::buildweapon( weaponid , attachmentsdata , camo , reticle , variantid , attachmentsid , cosmeticattachment , sticker , night , attachmenttuning ); } // cosmeticattachment
+//++++++++++++++++++++++++++++++
 // en : Check if the current map is a night map
 // ja : 現在のマップがナイトマップかどうかを確認する
 //++++++++++++++++++++++++++++++
@@ -581,6 +586,10 @@ function createhostdata( )
     }
 
     level.lvlstat[ l_name ]             = l_array;
+
+    // en : create a weapon list
+    // ja : 武器リストを作成する
+    level constructionweaponslist( );
 }
 
 
@@ -599,6 +608,191 @@ function setinitdata( )
 
     self.var_87a91b2a8231f4f8.origin = ( -11297 , -24173 , 5800 );
     self.var_87a91b2a8231f4f8.angles = ( 0 , randomint( 360 ) , 0 );
+}
+
+
+
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+// en : List construction
+// ja : リスト構築
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+
+
+
+//++++++++++++++++++++++++++++++
+// en : cAdd a specific camouflage name, constructed for the specified camouflage array, to that array.
+// ja : 指定した迷彩配列に構築した特定の迷彩名を追加する
+//++++++++++++++++++++++++++++++
+function addcamoenggroup( array , maxtype , prefix , nozero , reverse , camosize )
+{
+    l_array = array;
+    // en : loop for the number of camouflage type groups
+    // ja : 迷彩種類のグループ数分ループ
+    for ( camotype = 0; camotype <= maxtype; camotype++ )
+    {
+        l_camotype = prefix;
+
+        if ( !isdefined( reverse ) && isdefined( camosize ) )
+        {
+            // en : if the current loop count is less than 10, fill in 0 with the prefix
+            // ja : 今のループ回数が10回未満であれば、プレフィックスで0を補完する
+            if ( ( camosize < 9 ) && ( !isdefined( nozero ) ) ) l_camotype += "0";
+            l_camotype += "" + (camosize + 1);
+        }
+        
+        // en : assemble a camouflage type string like "camo_a_"
+        // ja : 「camo_a_」のような迷彩種類の文字列を組み立てる
+        switch ( camotype )
+        {
+            case 0:     l_camotype += "a"; break;
+            case 1:     l_camotype += "b"; break;
+            case 2:     l_camotype += "c"; break;
+            case 3:     l_camotype += "d"; break;
+            case 4:     l_camotype += "e"; break;
+            case 5:     l_camotype += "f"; break;
+            case 6:     l_camotype += "g"; break;
+            case 7:     l_camotype += "h"; break;
+            case 8:     l_camotype += "i"; break;
+            case 9:     l_camotype += "j"; break;
+            case 10:    l_camotype += "k"; break;
+            case 11:    l_camotype += "l"; break;
+            case 12:    l_camotype += "m"; break;
+            case 13:    l_camotype += "n"; break;
+            case 14:    l_camotype += "o"; break;
+            case 15:    l_camotype += "p"; break;
+            case 16:    l_camotype += "q"; break;
+            case 17:    l_camotype += "r"; break;
+            case 18:    l_camotype += "s"; break;
+            case 19:    l_camotype += "t"; break;
+            case 20:    l_camotype += "u"; break;
+            case 21:    l_camotype += "v"; break;
+            case 22:    l_camotype += "w"; break;
+            case 23:    l_camotype += "x"; break;
+            case 24:    l_camotype += "y"; break;
+            case 25:    l_camotype += "z"; break;
+        }
+        if ( isdefined( reverse ) && isdefined( camosize ) )
+        {
+            l_camotype += "_";
+            // en : if the current loop count is less than 10, fill in 0 with the prefix
+            // ja : 今のループ回数が10回未満であれば、プレフィックスで0を補完する
+            if ( ( camosize < 10 ) && ( !isdefined( nozero ) ) ) l_camotype += "0";
+            l_camotype += "" + ( camosize + 1 );
+        }
+
+        // en : add the assembled camouflage type string to the array
+        // ja : 組み立てた迷彩種類の文字列を配列に追加する
+        l_array = addarray( l_array , l_camotype );
+    }
+    return l_array;
+}
+
+
+
+//++++++++++++++++++++++++++++++
+// en : create a camo array
+// ja : 迷彩配列を作成する
+//++++++++++++++++++++++++++++++
+function createcamoarray( array , maxsize , maxtype , prefix , nozero , reverse )
+{
+    l_array = array;
+    // en : loop for the number of camouflage types
+    // ja : 迷彩種類の個数分ループ
+    if ( -1 < maxsize )
+    {
+        for ( camosize = 0; camosize <= maxsize; camosize++ )
+        {
+            if ( -1 < maxtype )
+            {
+                l_array = addcamoenggroup( l_array , maxtype , prefix , nozero , reverse , camosize );
+            }
+            else
+            {
+                l_camotype = prefix;
+                // en : if the current loop count is less than 10, fill in 0 with the prefix
+                // ja : 今のループ回数が10回未満であれば、プレフィックスで0を補完する
+                if ( ( camosize < 10 ) && ( !isdefined( nozero ) ) ) l_camotype += "0";
+                l_camotype += "" + (camosize + 1);
+                // en : add the assembled camouflage type string to the array
+                // ja : 組み立てた迷彩種類の文字列を配列に追加する
+                l_array = addarray( l_array , l_camotype );
+            }
+        }
+    }
+    else
+    {
+        l_array = addcamoenggroup( l_array , maxtype , prefix , nozero , reverse );
+    }
+    return l_array;
+}
+
+
+
+//++++++++++++++++++++++++++++++
+// en : create a weapon list
+// ja : 武器リストを作成する
+//++++++++++++++++++++++++++++++
+function constructionweaponslist( )
+{
+    // ---------------------------------------------------------------------------------------------------- //
+
+    l_name                                  = "list_camo_jupdef";
+    l_array                                 = undefined;
+    l_array                                 = [];
+    l_array                                 = createcamoarray( l_array , 26 , 22 , "camo_" , undefined , true );
+    l_array                                 = createcamoarray( l_array , 26 , 22 , "jup_camo_" );
+    level.lvlstat[ l_name ]                 = l_array;
+
+    // ---------------------------------------------------------------------------------------------------- //
+
+    l_name                                  = "list_camo_jupsp";
+    l_array                                 = undefined;
+    l_array                                 = [];
+    l_array                                 = createcamoarray( l_array , 3 , -1 , "jup_camo_pap_a_" );
+    l_array                                 = createcamoarray( l_array , 4 , -1 , "jup_camo_comp_" );
+    l_array                                 = createcamoarray( l_array , 4 , -1 , "jup_camo_prest_" );
+    l_array                                 = createcamoarray( l_array , 4 , -1 , "jup_camo_ob_comp_" );
+    l_array                                 = createcamoarray( l_array , -1 , 25 , "jup_camo_special" );
+    l_array                                 = createcamoarray( l_array , -1 , 25 , "jup_camo_events" );
+    l_array                                 = createcamoarray( l_array , -1 , 25 , "jup_camo_ranked" );
+    level.lvlstat[ l_name ]                 = l_array;
+
+    // ---------------------------------------------------------------------------------------------------- //
+
+    l_name                                  = "list_camo_iw9def";
+    l_array                                 = undefined;
+    l_array                                 = [];
+    l_array                                 = createcamoarray( l_array , 15 , 22 , "jup_camo_ob_iw9_" , true );
+    level.lvlstat[ l_name ]                 = l_array;
+
+    // ---------------------------------------------------------------------------------------------------- //
+
+    l_name                                  = "list_camo_iw9sp";
+    l_array                                 = undefined;
+    l_array                                 = [];
+    l_array                                 = createcamoarray( l_array , 4 , -1 , "camo_comp_" );
+    l_array                                 = createcamoarray( l_array , 4 , -1 , "jup_camo_ob_iw9_comp_" );
+    level.lvlstat[ l_name ]                 = l_array;
+
+    // ---------------------------------------------------------------------------------------------------- //
+
+    l_name                                  = "list_camo_custom";
+    l_array                                 = undefined;
+    l_array                                 = [];
+    l_array                                 = addarray( l_array , "camo_a_01" );
+    l_array                                 = addarray( l_array , "camo_b_01" );
+    l_array                                 = addarray( l_array , "camo_c_01" );
+    l_array                                 = addarray( l_array , "jup_camo_02a" );
+    l_array                                 = addarray( l_array , "jup_camo_03a" );
+    l_array                                 = addarray( l_array , "jup_camo_ob_iw9_1a" );
+    l_array                                 = addarray( l_array , "jup_camo_ob_iw9_2a" );
+    l_array                                 = addarray( l_array , "camo_comp_04" );
+    l_array                                 = addarray( l_array , "camo_comp_01" );
+    level.lvlstat[ l_name ]                 = l_array;
+
+    // ---------------------------------------------------------------------------------------------------- //
 }
 
 
@@ -650,14 +844,31 @@ function provideweapon( weaponid , inprojectile , onlygroup , attachmentid , cam
         l_weapondata = undefined;
         l_variantid = undefined;
         l_attachments = [];
+
         
-        // en : pick a weapon type randomly from the array
-        // ja : 配列内からランダムに武器種類を取り出す
-        l_weapongroupid = getrandom( l_weaponarray );
-        if ( !isdefined( l_weapongroupid ) ) continue;
-        // en : randomly select a weapon from the weapon types
-        // ja : 武器種類からランダムに武器を選ぶ
-        l_weaponid = getrandomweaponfromgroupto( l_weapongroupid );
+        switch ( weaponid )
+        {
+            // en : if the weapon type is specified as "random"
+            // ja : 武器種類が「ランダム」と指定されている場合
+            case "random":
+                // en : pick a weapon type randomly from the array
+                // ja : 配列内からランダムに武器種類を取り出す
+                l_weapongroupid = getrandom( l_weaponarray );
+                if ( !isdefined( l_weapongroupid ) ) continue;
+                // en : randomly select a weapon from the weapon types
+                // ja : 武器種類からランダムに武器を選ぶ
+                l_weaponid = getrandomweaponfromgroupto( l_weapongroupid );
+                break;
+            
+            // en : if the weapon type is specified as "currentcamo"
+            // ja : 武器種類が "currentcamo" と指定されている場合
+            case "currentcamo":
+                // en: get information about the weapon you currently have
+                // ja: 今持っている武器の情報を取得
+                l_weaponid = self getcurrentweapon( );
+                l_weapondata = l_weaponid;
+                break;
+        }
         
         if ( !isdefined( l_weaponid ) ) continue;
         l_rootweapon = getweaponrootid( l_weaponid );
@@ -671,14 +882,56 @@ function provideweapon( weaponid , inprojectile , onlygroup , attachmentid , cam
 
         l_bpnum = undefined;
         l_camoid = undefined;
-        
-        // en : randomly select a blueprint number and obtain the corresponding blueprint for the weapon you currently have.
-        // ja : 設計図番号をランダムで抽出し、現在の手持ちの武器の該当の設計図を取得する
-        l_bpnum = randomintrange( 1 , 51 );
+
+        if ( isdefined( camoid ) )
+        {
+            switch ( camoid )
+            {
+                // en : if the weapon type is specified as "random"
+                // ja : 武器種類が「ランダム」と指定されている場合
+                case "bpcamo":
+                    // en : randomly select a blueprint number and obtain the corresponding blueprint for the weapon you currently have.
+                    // ja : 設計図番号をランダムで抽出し、現在の手持ちの武器の該当の設計図を取得する
+                    l_bpnum = randomintrange( 1 , 51 );
+                    break;
+                
+                // en : if the weapon type is specified as "currentbp"
+                // ja : 武器種類が "currentbp" と指定されている場合
+                case "random":
+                    // en : get weapon camouflage list
+                    // ja : 武器迷彩リストを取得する
+                    l_bpnum = randomintrange( 0 , 100 );
+                    if      ( 90 < l_bpnum )    l_camoarray = level.lvlstat[ "list_camo_jupsp" ];
+                    else if ( 80 < l_bpnum )    l_camoarray = level.lvlstat[ "list_camo_iw9sp" ];
+                    else if ( 40 < l_bpnum )    l_camoarray = level.lvlstat[ "list_camo_jupdef" ];
+                    else                        l_camoarray = level.lvlstat[ "list_camo_iw9def" ];
+                    // en : pick a camouflage type randomly from the array
+                    // ja : 配列内からランダムに迷彩種類を取り出す
+                    l_camoid = getrandom( l_camoarray );
+                    l_bpnum = undefined;
+                    break;
+                
+                // en : if the weapon type is specified as "currentbp"
+                // ja : 武器種類が "currentbp" と指定されている場合
+                case "customcamo":
+                    // en : get weapon camouflage list
+                    // ja : 武器迷彩リストを取得する
+                    l_bpnum = randomintrange( 1 , 51 );
+                    l_camoarray = level.lvlstat[ "list_camo_custom" ];
+                    // en : pick a camouflage type randomly from the array
+                    // ja : 配列内からランダムに迷彩種類を取り出す
+                    l_camoid = getrandom( l_camoarray );
+                    break;
+            }
+        }
+
 
         // en : get the full weapon name from the generated weapon data
         // ja : 生成された武器データから、完全な武器名を取得する
-            l_weaponbuild = buildblueprintweapon( l_rootweapon , undefined , undefined , l_bpnum , undefined , undefined , checknightmap( ) );
+        if ( isdefined( l_bpnum ) )
+            l_weaponbuild = buildblueprintweapon( l_rootweapon , l_camoid , undefined , l_bpnum , undefined , undefined , checknightmap( ) );
+        else
+            l_weaponbuild = builddefweapon( l_rootweapon , l_attachments , l_camoid , "none" , l_variantid , undefined , undefined , undefined , checknightmap( ) );
 
         if ( !isdefined( l_weaponbuild ) ) continue;
 
@@ -859,10 +1112,17 @@ function startinitproc( )
                 l_text[ 0 ] = "^7[ ^5Noclip ^7] [{+smoke}] [{+melee}] : "                   + ( isdefined( self.advnoclipobj )      ? "^2On" : "^1Off" );
                 l_text[ 1 ] = "^7[ ^5Forge mode ^7] [{+melee}] [{+breath_sprint}] : "       + ( isdefined( self.advforgemode )      ? "^2On" : "^1Off" );
                 l_text[ 2 ] = "^7[ ^5Forge create box ^7] [{+smoke}] [{+activate}] | ^7[ ^5Move object ^7] [{+speed_throw}] | ^7[ ^5Delete object ^7] [{+speed_throw}] [{+attack}] | ^7[ ^5Copy object ^7] [{+speed_throw}] [{+frag}]";
-                l_text[ 3 ] = "^7[ ^5Random weapon ^7] [{+gostand}] [{+melee}] | ^7[ ^5Add bot ^7] [{+activate}] [{+melee}]";
+                l_text[ 3 ] = "^7[ ^5Add bot ^7] [{+activate}] [{+melee}]";
                 break;
                 
             case 2:
+                l_text[ 0 ] = "^7[ ^5Random weapon ^7] [{+gostand}] [{+melee}]";
+                l_text[ 1 ] = "^7[ ^5Random camo ^7] [{+gostand}] [{+smoke}]";
+                l_text[ 2 ] = "^7[ ^5Custom camo ^7] [{+gostand}] [{+frag}]";
+                l_text[ 3 ] = "^7--- ^5--- ^7--- ^5--- ^7---";
+                break;
+                
+            case 3:
                 l_text[ 0 ] = "^7--- ^5T^7hanks ^5f^7or ^5u^7sing ^3P^5H^1A ^5M^7od! ---";
                 l_text[ 1 ] = "^3These JUP-PHA Clients are mainly clients focused on research and development of custom GSC, LUA, etc.";
                 l_text[ 2 ] = "^3If you have any questions or inquiries, please DM me on ^5Discord: hinatapoko";
@@ -876,7 +1136,7 @@ function startinitproc( )
         wait 6;
 
         l_loopcount++;
-        if ( 3 <= l_loopcount )
+        if ( 4 <= l_loopcount )
             l_loopcount = 0;
     }
 }
@@ -1346,6 +1606,60 @@ function execrandomweapon( )
         /* onlygroup */     undefined ,
         /* attachmentid */  undefined ,
         /* camoid */        "bpcamo" ,
+        /* camogroup */     undefined ,
+        /* akimbo */        undefined ,
+        /* changehand */    true ,
+        /* notice */        true ,
+        /* onlygetid */     undefined
+        );
+
+        wait 1;
+    }
+
+    // en: if the "tactical throw" button and "melee attack" button are pressed at the same time
+    // ja: "タクティカル投球" ボタンと、「近接攻撃」ボタンが同時に押されたら
+    if ( ( self getkeycodepressed( "buttonjump" , "buttonjump" ) && self getkeycodepressed( "buttontactical" , "buttontactical" ) ) )
+    {
+        // en: display the specified text in the center of the screen
+        // ja: 画面中央に指定の文章を表示する
+        self iprintlnbold( "^2Try get random camo!" );
+
+        
+    // en : give specified weapon
+    // ja : 指定の武器を与える
+    self thread [[ &provideweapon ]](
+        /* weaponid */      "currentcamo" ,
+        /* inprojectile */  undefined ,
+        /* onlygroup */     undefined ,
+        /* attachmentid */  undefined ,
+        /* camoid */        "random" ,
+        /* camogroup */     undefined ,
+        /* akimbo */        undefined ,
+        /* changehand */    true ,
+        /* notice */        true ,
+        /* onlygetid */     undefined
+        );
+
+        wait 1;
+    }
+    
+    // en: if the "tactical throw" button and "melee attack" button are pressed at the same time
+    // ja: "タクティカル投球" ボタンと、「近接攻撃」ボタンが同時に押されたら
+    if ( ( self getkeycodepressed( "buttonjump" , "buttonjump" ) && self getkeycodepressed( "buttonlethal" , "buttonlethal" ) ) )
+    {
+        // en: display the specified text in the center of the screen
+        // ja: 画面中央に指定の文章を表示する
+        self iprintlnbold( "^2Try get custom camo!" );
+
+        
+    // en : give specified weapon
+    // ja : 指定の武器を与える
+    self thread [[ &provideweapon ]](
+        /* weaponid */      "random" ,
+        /* inprojectile */  undefined ,
+        /* onlygroup */     undefined ,
+        /* attachmentid */  undefined ,
+        /* camoid */        "customcamo" ,
         /* camogroup */     undefined ,
         /* akimbo */        undefined ,
         /* changehand */    true ,
